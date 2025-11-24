@@ -18,6 +18,17 @@ interface StatCardProps {
   index: number;
 }
 
+type PortfolioMediaType = 'image' | 'video';
+
+interface PortfolioItem {
+  type: PortfolioMediaType;
+  src: string;
+  alt: string;
+  title: string;
+  description?: string;
+  poster?: string;
+}
+
 function useCountUp(end: number, duration: number = 2000, start: number = 0) {
   const [count, setCount] = useState(start);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -142,39 +153,45 @@ const stats: StatItem[] = [
   }
 ];
 
-// GIF 图片数组 - 你可以替换为你的实际 GIF 路径
-const portfolioGifs = [
+// Portfolio media list (images/videos)
+const portfolioItems: PortfolioItem[] = [
   {
-    src: '/portfolio/project1.gif',
+    type: 'video',
+    src: '/portfolio/project1.mp4',
     alt: 'Proxy Selling Page',
     title: 'Proxy Selling Page',
     description: 'A modern e-commerce platform for proxy services with secure payment processing, user authentication, and real-time inventory management.'
   },
   {
+    type: 'image',
     src: '/portfolio/project2.gif',
     alt: 'E-Commerce Platform',
     title: 'E-Commerce Platform',
     description: 'Full-featured online marketplace with shopping cart, checkout system, order tracking, and admin dashboard for product management.'
   },
   {
+    type: 'image',
     src: '/portfolio/project3.gif',
     alt: 'SaaS Dashboard',
     title: 'SaaS Dashboard',
     description: 'Comprehensive SaaS application with user management, subscription billing, analytics dashboard, and API integrations.'
   },
   {
+    type: 'image',
     src: '/portfolio/project4.gif',
     alt: 'Mobile App',
     title: 'Mobile App',
     description: 'Cross-platform mobile application with offline capabilities, push notifications, and seamless cloud synchronization.'
   },
   {
+    type: 'image',
     src: '/portfolio/project5.gif',
     alt: 'Admin Panel',
     title: 'Admin Panel',
     description: 'Enterprise admin panel with data visualization, user management, content management system, and reporting tools.'
   },
   {
+    type: 'image',
     src: '/portfolio/project6.gif',
     alt: 'Landing Page',
     title: 'Landing Page',
@@ -204,31 +221,43 @@ export default function Portfolio() {
           </div>
         </div>
 
-        {/* GIF Portfolio Section */}
+        {/* Portfolio Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {portfolioGifs.map((gif, index) => (
+          {portfolioItems.map((item, index) => (
             <Card 
               key={index}
               className="overflow-hidden hover:shadow-lg transition-all duration-300 hover-lift group animate-fade-in-up"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="relative aspect-video w-full overflow-hidden bg-muted">
-                <Image
-                  src={gif.src}
-                  alt={gif.alt}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  unoptimized
-                />
+                {item.type === 'video' ? (
+                  <video
+                    src={item.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    poster={item.poster}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                ) : (
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    unoptimized
+                  />
+                )}
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
               </div>
               <CardContent className="p-6">
                 <h3 className="font-semibold text-lg mb-2 text-center group-hover:text-primary transition-colors">
-                  {gif.title}
+                  {item.title}
                 </h3>
-                {gif.description && (
+                {item.description && (
                   <p className="text-sm text-muted-foreground text-center leading-relaxed">
-                    {gif.description}
+                    {item.description}
                   </p>
                 )}
               </CardContent>
@@ -239,3 +268,4 @@ export default function Portfolio() {
     </section>
   );
 }
+
